@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Catalog Generator — Minimalist & Structured Product Extraction</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon"></div>
+            <div class="logo-text">Catalog Generator</div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Sidebar Controls & Image Preview -->
+        <section class="sidebar">
+            <div class="intro-panel">
+                <h1>AI Catalog Generator</h1>
+                <p>Upload a product catalog sheet, retail shelf image, or item photo. Gemini will analyze the image and generate structured, pydantic-validated product details.</p>
+            </div>
+
+            <!-- Upload Area -->
+            <div id="dropzone" class="dropzone-container">
+                <svg class="upload-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <div class="dropzone-text">Drag and drop image here</div>
+                <div class="dropzone-hint">or click to browse from device</div>
+                <input type="file" id="imageInput" accept="image/*">
+            </div>
+
+            <!-- Preview Card -->
+            <div id="previewCard" class="preview-container">
+                <div class="preview-header">
+                    <span class="preview-title">Uploaded Photo</span>
+                    <button id="removeBtn" class="remove-btn">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                        </svg>
+                        Remove
+                    </button>
+                </div>
+                <div class="preview-img-wrapper">
+                    <img id="previewImg" class="preview-img" src="" alt="Selected item preview">
+                </div>
+                <button id="submitBtn" class="submit-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    Extract Products
+                </button>
+            </div>
+
+            <!-- History Card -->
+            <div class="history-panel">
+                <div class="history-panel-header">
+                    <span class="history-panel-title">Previous Extractions</span>
+                </div>
+                <div id="historyList" class="history-list">
+                    <div class="history-empty">No previous extractions yet.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Display -->
+        <section class="results-column">
+            <!-- Error Indicator -->
+            <div id="errorBanner" class="error-notification">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--error)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <div>
+                    <div class="error-title">Extraction Error</div>
+                    <div id="errorMessage" class="error-desc">There was an issue processing the image. Please try again.</div>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state">
+                <div class="empty-state-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                        <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                </div>
+                <h2>Awaiting Catalog Upload</h2>
+                <p>Drag in or upload an image in the sidebar and press "Extract Products" to view structured results here.</p>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="loading-state">
+                <div class="loading-card">
+                    <div class="skeleton-text skeleton-title"></div>
+                    <div class="skeleton-text skeleton-line"></div>
+                    <div class="skeleton-text skeleton-line"></div>
+                    <div class="skeleton-text skeleton-line-short"></div>
+                </div>
+                <div class="spinner-wrapper">
+                    <div class="spinner"></div>
+                    <span style="font-size: 0.95rem; font-weight: 500; color: var(--text-secondary);">Analyzing layout and extracting entities...</span>
+                </div>
+                <div class="products-grid">
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                </div>
+            </div>
+
+            <!-- Extracted Content -->
+            <div id="catalogContainer" class="catalog-container">
+                <!-- Catalog Header -->
+                <div class="catalog-header">
+                    <div class="catalog-header-top">
+                        <span class="catalog-tag">AI Extracted</span>
+                        <div id="productsCount" class="products-count">0 items</div>
+                    </div>
+                    <h2 id="catalogTitle" class="catalog-title" contenteditable="true">Catalog Title</h2>
+                    <p id="catalogSummary" class="catalog-summary" contenteditable="true">Catalog summary text...</p>
+                </div>
+
+                <!-- Catalog Source Image Card -->
+                <div id="catalogSourceImageCard" class="catalog-header" style="display: none; align-items: flex-start; gap: 1.5rem; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 250px;">
+                        <span class="catalog-tag" style="background-color: var(--text-secondary); margin-bottom: 0.5rem;">Source Document</span>
+                        <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; letter-spacing: -0.3px;">Catalog Reference Image</h3>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4;">This is the original catalog layout image used to extract the product items listed below.</p>
+                    </div>
+                    <div style="width: 180px; height: 120px; border-radius: 8px; border: 1px solid var(--border-color); overflow: hidden; background-color: var(--bg-app); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <img id="catalogSourceImg" src="" alt="Catalog Source Image" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="products-title-section">
+                    <h3 style="font-size: 1.1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-secondary);">Products Identified</h3>
+                </div>
+                <div id="productsGrid" class="products-grid">
+                    <!-- Dynamic Product Cards will be injected here -->
+                </div>
+
+                <!-- Raw JSON Drawer -->
+                <div class="json-section">
+                    <div id="jsonHeader" class="json-header">
+                        <h3>
+                            <svg class="json-toggle-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                            Raw Structured JSON 
+                        </h3>
+                        <div class="json-actions">
+                            <button id="copyJsonBtn" class="json-btn">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Copy
+                            </button>
+                            <button id="downloadJsonBtn" class="json-btn">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                Download
+                            </button>
+                        </div>
+                    </div>
+                    <pre id="jsonContent" class="json-content"><code>{}</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        &copy; Created by Aswin 
+    </footer>
+
+    <script>
+        // DOM Elements
+        // DOM Elements
+        const dropzone = document.getElementById('dropzone');
+        const imageInput = document.getElementById('imageInput');
+        const previewCard = document.getElementById('previewCard');
+        const previewImg = document.getElementById('previewImg');
+        const removeBtn = document.getElementById('removeBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        
+        const errorBanner = document.getElementById('errorBanner');
+        const errorMessage = document.getElementById('errorMessage');
+        const emptyState = document.getElementById('emptyState');
+        const loadingState = document.getElementById('loadingState');
+        const catalogContainer = document.getElementById('catalogContainer');
+        
+        const catalogTitle = document.getElementById('catalogTitle');
+        const catalogSummary = document.getElementById('catalogSummary');
+        const productsCount = document.getElementById('productsCount');
+        const productsGrid = document.getElementById('productsGrid');
+        const catalogSourceImageCard = document.getElementById('catalogSourceImageCard');
+        const catalogSourceImg = document.getElementById('catalogSourceImg');
+        
+        const jsonHeader = document.getElementById('jsonHeader');
+        const jsonContent = document.getElementById('jsonContent');
+        const copyJsonBtn = document.getElementById('copyJsonBtn');
+        const downloadJsonBtn = document.getElementById('downloadJsonBtn');
+        const historyList = document.getElementById('historyList');
+
+        let selectedFile = null;
+        let extractedData = null;
+        let activeCatalogId = null;
+
+        // --- Drag & Drop Event Handlers ---
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropzone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropzone.classList.add('dragover');
+            }, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropzone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropzone.classList.remove('dragover');
+            }, false);
+        });
+
+        dropzone.addEventListener('drop', (e) => {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            if (files.length > 0) {
+                handleFileSelect(files[0]);
+            }
+        });
+
+        imageInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFileSelect(e.target.files[0]);
+            }
+        });
+
+        function handleFileSelect(file) {
+            if (!file.type.startsWith('image/')) {
+                showError("Unsupported file format. Please upload an image file (PNG, JPG, WEBP).");
+                return;
+            }
+            selectedFile = file;
+            
+            // Show preview
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewImg.src = e.target.result;
+                dropzone.style.display = 'none';
+                previewCard.style.display = 'flex';
+                errorBanner.style.display = 'none';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        removeBtn.addEventListener('click', () => {
+            selectedFile = null;
+            imageInput.value = '';
+            previewImg.src = '';
+            previewCard.style.display = 'none';
+            dropzone.style.display = 'flex';
+            submitBtn.style.display = 'flex'; // Restore extract button if hidden by history selection
+        });
+
+        // --- Form Submission / AJAX ---
+        submitBtn.addEventListener('click', () => {
+            if (!selectedFile || submitBtn.disabled) return;
+
+            // Configure views
+            errorBanner.style.display = 'none';
+            emptyState.style.display = 'none';
+            catalogContainer.style.display = 'none';
+            loadingState.style.display = 'flex';
+            submitBtn.disabled = true;
+            removeBtn.style.display = 'none';
+
+            const formData = new FormData();
+            formData.append('image', selectedFile);
+
+            fetch('/upload', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                if (!response.ok) {
+                    return response.json().then(err => { throw new Error(err.message || "Failed extraction"); });
+                }
+                return response.json();
+            })
+            .then(result => {
+                if (result.status === 'success') {
+                    activeCatalogId = result.id;
+                    extractedData = result.data;
+                    renderCatalog(result.data, result.image_url);
+                    fetchHistory(); // Refresh history panel
+                    
+                    // Reset upload preview sidebar so dropzone is ready for a new file
+                    selectedFile = null;
+                    imageInput.value = '';
+                    previewImg.src = '';
+                    previewCard.style.display = 'none';
+                    dropzone.style.display = 'flex';
+                } else {
+                    throw new Error(result.message || "Unknown error occurred.");
+                }
+            })
+            .catch(error => {
+                console.error(error);
+                showError(error.message);
+                emptyState.style.display = 'flex';
+            })
+            .finally(() => {
+                loadingState.style.display = 'none';
+                submitBtn.disabled = false;
+                removeBtn.style.display = 'flex';
+            });
+        });
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorBanner.style.display = 'flex';
+            errorBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // --- Render UI Elements ---
+        function renderCatalog(data, imageUrl) {
+            catalogTitle.textContent = data.title || "Extracted Catalog";
+            catalogSummary.textContent = data.summary || "No description provided.";
+            
+            if (imageUrl) {
+                catalogSourceImg.src = imageUrl;
+                catalogSourceImageCard.style.display = 'flex';
+            } else {
+                catalogSourceImageCard.style.display = 'none';
+            }
+            
+            const count = data.products ? data.products.length : 0;
+            productsCount.textContent = `${count} item${count !== 1 ? 's' : ''}`;
+            
+            // Clear previous items
+            productsGrid.innerHTML = '';
+            
+            if (count === 0) {
+                productsGrid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 2rem; color: var(--text-secondary);">No products could be extracted from this image.</div>';
+            } else {
+                data.products.forEach((prod, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'product-card';
+                    card.setAttribute('data-index', index);
+                    
+                    // Format price
+                    let priceText = '';
+                    if (prod.price !== undefined && prod.price !== null) {
+                        const currency = prod.currency || '$';
+                        priceText = `${currency}${prod.price.toFixed(2)}`;
+                    } else {
+                        priceText = '$0.00';
+                    }
+
+                    // Render features list
+                    let featuresHTML = '';
+                    if (prod.key_features && prod.key_features.length > 0) {
+                        featuresHTML = `
+                            <div class="product-features-section">
+                                <div class="product-features-title">Specifications</div>
+                                <ul class="product-features-list">
+                                    ${prod.key_features.map(f => `<li class="product-feature-item" contenteditable="true">${escapeHtml(f)}</li>`).join('')}
+                                </ul>
+                            </div>
+                        `;
+                    } else {
+                        featuresHTML = `
+                            <div class="product-features-section">
+                                <div class="product-features-title">Specifications</div>
+                                <ul class="product-features-list">
+                                    <li class="product-feature-item" contenteditable="true">Add spec...</li>
+                                </ul>
+                            </div>
+                        `;
+                    }
+
+                    // Render tags list
+                    let tagsHTML = '';
+                    if (prod.tags && prod.tags.length > 0) {
+                        tagsHTML = `
+                            <div class="product-tags">
+                                ${prod.tags.map(t => `<span class="product-tag" contenteditable="true">#${escapeHtml(t)}</span>`).join('')}
+                            </div>
+                        `;
+                    } else {
+                        tagsHTML = `
+                            <div class="product-tags">
+                                <span class="product-tag" contenteditable="true">#addtag</span>
+                            </div>
+                        `;
+                    }
+
+                    card.innerHTML = `
+                        <div>
+                            <div class="product-meta-top">
+                                <span class="product-category" contenteditable="true">${prod.category ? escapeHtml(prod.category) : 'Uncategorized'}</span>
+                                <span class="product-price-badge" contenteditable="true">${priceText}</span>
+                            </div>
+                            <div class="product-brand" contenteditable="true">${prod.brand ? escapeHtml(prod.brand) : 'Generic'}</div>
+                            <h4 class="product-name" contenteditable="true">${escapeHtml(prod.name)}</h4>
+                            <div style="font-size: 0.8rem; font-family: 'JetBrains Mono', monospace; color: var(--text-muted); margin-bottom: 0.75rem; border: 1px dashed var(--border-color); padding: 0.15rem 0.4rem; border-radius: 4px; display: inline-block;">
+                                slug: <span class="product-slug-text" contenteditable="true">${escapeHtml(prod.slug || '')}</span>
+                            </div>
+                            <p class="product-description" contenteditable="true">${escapeHtml(prod.description)}</p>
+                        </div>
+                        <div>
+                            ${featuresHTML}
+                            ${tagsHTML}
+                        </div>
+                    `;
+                    
+                    productsGrid.appendChild(card);
+                });
+            }
+
+            // Populate JSON Explorer
+            jsonContent.querySelector('code').textContent = JSON.stringify(data, null, 4);
+
+            // Transition displays
+            catalogContainer.style.display = 'flex';
+            catalogContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function syncCatalogChanges() {
+            if (!extractedData) return;
+
+            // 1. Sync header fields
+            extractedData.title = catalogTitle.textContent.trim();
+            extractedData.summary = catalogSummary.textContent.trim();
+
+            // 2. Sync product card fields
+            const cards = productsGrid.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                const index = parseInt(card.getAttribute('data-index'));
+                if (isNaN(index) || !extractedData.products[index]) return;
+
+                const prod = extractedData.products[index];
+
+                const nameEl = card.querySelector('.product-name');
+                if (nameEl) prod.name = nameEl.textContent.trim();
+
+                const brandEl = card.querySelector('.product-brand');
+                if (brandEl) prod.brand = brandEl.textContent.trim() || null;
+
+                const categoryEl = card.querySelector('.product-category');
+                if (categoryEl) prod.category = categoryEl.textContent.trim() || null;
+
+                const descEl = card.querySelector('.product-description');
+                if (descEl) prod.description = descEl.textContent.trim();
+
+                const slugEl = card.querySelector('.product-slug-text');
+                if (slugEl) prod.slug = slugEl.textContent.trim();
+
+                const priceEl = card.querySelector('.product-price-badge');
+                if (priceEl) {
+                    const priceStr = priceEl.textContent.trim();
+                    const match = priceStr.match(/[\d\.]+/);
+                    prod.price = match ? parseFloat(match[0]) : null;
+                    prod.currency = priceStr.replace(/[\d\.\s]+/g, '') || '$';
+                }
+
+                // Specifications
+                const featureEls = card.querySelectorAll('.product-feature-item');
+                prod.key_features = Array.from(featureEls).map(el => el.textContent.trim()).filter(text => text.length > 0 && text !== 'Add spec...');
+
+                // Tags
+                const tagEls = card.querySelectorAll('.product-tag');
+                prod.tags = Array.from(tagEls).map(el => {
+                    let val = el.textContent.trim();
+                    if (val.startsWith('#')) val = val.slice(1);
+                    return val;
+                }).filter(text => text.length > 0 && text !== 'addtag');
+            });
+
+            // Update JSON drawer representation
+            jsonContent.querySelector('code').textContent = JSON.stringify(extractedData, null, 4);
+
+            // Persist to history database in real-time
+            if (activeCatalogId) {
+                fetch('/history/update', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        id: activeCatalogId,
+                        data: extractedData
+                    })
+                })
+                .then(response => response.json())
+                .then(res => {
+                    if (res.status === 'success') {
+                        // Refresh history in sidebar list to show edited titles immediately
+                        fetchHistory();
+                    }
+                })
+                .catch(err => console.error("Error updating history item: ", err));
+            }
+        }
+
+        // Listen for blur event on any contenteditable elements in catalogContainer
+        catalogContainer.addEventListener('blur', (e) => {
+            if (e.target.hasAttribute('contenteditable')) {
+                syncCatalogChanges();
+            }
+        }, true);
+
+        // --- JSON Drawer Actions ---
+        jsonHeader.addEventListener('click', (e) => {
+            // Prevent drawer collapse when clicking action buttons
+            if (e.target.closest('.json-actions') || e.target.closest('.json-btn')) {
+                return;
+            }
+            jsonHeader.classList.toggle('expanded');
+            jsonContent.classList.toggle('expanded');
+        });
+
+        copyJsonBtn.addEventListener('click', () => {
+            const rawJson = jsonContent.querySelector('code').textContent;
+            navigator.clipboard.writeText(rawJson)
+                .then(() => {
+                    const origText = copyJsonBtn.innerHTML;
+                    copyJsonBtn.textContent = 'Copied!';
+                    setTimeout(() => {
+                        copyJsonBtn.innerHTML = origText;
+                    }, 2000);
+                })
+                .catch(err => {
+                    console.error("Could not copy JSON: ", err);
+                });
+        });
+
+        downloadJsonBtn.addEventListener('click', () => {
+            const rawJson = jsonContent.querySelector('code').textContent;
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(rawJson);
+            const downloadAnchor = document.createElement('a');
+            
+            const filename = (extractedData && extractedData.title) 
+                ? `${extractedData.title.toLowerCase().replace(/[^a-z0-9]+/g, '_')}_catalog.json` 
+                : 'extracted_catalog.json';
+                
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", filename);
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+        });
+
+        // --- History Handlers ---
+        function fetchHistory() {
+            fetch('/history')
+                .then(response => response.json())
+                .then(history => {
+                    renderHistoryList(history);
+                })
+                .catch(err => {
+                    console.error("Error loading history: ", err);
+                });
+        }
+
+        function renderHistoryList(history) {
+            historyList.innerHTML = '';
+            if (!history || history.length === 0) {
+                historyList.innerHTML = '<div class="history-empty">No previous extractions yet.</div>';
+                return;
+            }
+
+            history.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'history-item-row';
+                row.setAttribute('data-id', item.id);
+
+                // Build thumbnail element
+                const imgHTML = item.image_url 
+                    ? `<img class="history-thumbnail" src="${item.image_url}" alt="${escapeHtml(item.filename)}">`
+                    : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--text-muted);"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>`;
+
+                const titleText = (item.data && item.data.title) ? item.data.title : item.filename;
+
+                row.innerHTML = `
+                    <div class="history-thumbnail-wrapper">
+                        ${imgHTML}
+                    </div>
+                    <div class="history-item-info">
+                        <div class="history-item-title">${escapeHtml(titleText)}</div>
+                        <div class="history-item-meta">${item.timestamp}</div>
+                    </div>
+                    <button class="history-delete-btn" title="Delete extraction">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                    </button>
+                `;
+
+                // Row click -> Render catalog details
+                row.addEventListener('click', () => {
+                    activeCatalogId = item.id;
+                    extractedData = item.data;
+                    renderCatalog(item.data, item.image_url);
+                    
+                    // Reset upload preview sidebar so dropzone is ready for a new file
+                    selectedFile = null;
+                    imageInput.value = '';
+                    previewImg.src = '';
+                    previewCard.style.display = 'none';
+                    dropzone.style.display = 'flex';
+                });
+
+                // Delete click -> API DELETE request
+                const deleteBtn = row.querySelector('.history-delete-btn');
+                deleteBtn.addEventListener('click', (e) => {
+                    e.stopPropagation(); // Stop click from triggering item load
+                    if (confirm("Are you sure you want to delete this extraction from history?")) {
+                        fetch(`/history/${item.id}`, { method: 'DELETE' })
+                            .then(res => res.json())
+                            .then(result => {
+                                if (result.status === 'success') {
+                                    fetchHistory();
+                                }
+                            })
+                            .catch(err => console.error("Error deleting item: ", err));
+                    }
+                });
+
+                historyList.appendChild(row);
+            });
+        }
+
+        // Initialize history on window load
+        window.addEventListener('DOMContentLoaded', () => {
+            fetchHistory();
+        });
+    </script>
+</body>
+</html>

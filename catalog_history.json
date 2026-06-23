@@ -1,0 +1,1019 @@
+[
+    {
+        "id": "8ccadb66-e6a1-4851-a817-d3cd1f65944a",
+        "filename": "veg.jpeg",
+        "image_url": "/uploads/veg.jpeg",
+        "file_hash": "024ed6b1543564e589ea57d88898dd16",
+        "timestamp": "2026-06-23 19:56:57",
+        "data": {
+            "products": [
+                {
+                    "brand": "Generic",
+                    "category": "Home & Kitchen, Eco-friendly Products",
+                    "currency": "INR",
+                    "description": "A set of five reusable and eco-friendly mesh produce bags, crafted from natural, breathable organic cotton. These light-colored bags feature a durable mesh design for optimal air circulation, helping to keep fruits and vegetables fresh longer. Each bag includes a sturdy drawstring closure and a small tag, some indicating suggested uses like \"ORGANIC VEGGIES,\" \"HERBS & SPICES,\" or \"SWEET & FRUITS.\" They are a sustainable alternative to single-use plastic bags for grocery shopping and storage.",
+                    "key_features": [
+                        "Made from breathable organic cotton mesh",
+                        "Durable drawstring closure",
+                        "Lightweight, foldable, and compact for easy carrying",
+                        "Reusable and washable, promoting zero-waste lifestyle",
+                        "Comes in various sizes suitable for different produce types",
+                        "Eco-friendly alternative to plastic bags"
+                    ],
+                    "name": "Reusable Organic Cotton Mesh Produce Bags (Set)",
+                    "price": 650,
+                    "slug": "reusable-organic-cotton-mesh-produce-bags-set",
+                    "tags": [
+                        "reusable bags",
+                        "produce bags",
+                        "mesh bags",
+                        "organic cotton",
+                        "eco-friendly",
+                        "zero waste",
+                        "sustainable",
+                        "grocery shopping",
+                        "vegetable storage",
+                        "fruit storage",
+                        "natural fiber"
+                    ]
+                },
+                {
+                    "brand": "Generic",
+                    "category": "Grocery, Fresh Vegetables",
+                    "currency": "INR",
+                    "description": "A vibrant and healthy mix of fresh green broccoli florets and dark green, curly kale leaves. Both vegetables are known for their rich nutritional profile and crisp texture, ideal for various healthy culinary preparations.",
+                    "key_features": [
+                        "Excellent source of vitamins and minerals",
+                        "High in dietary fiber",
+                        "Versatile for salads, stir-fries, and steaming",
+                        "Fresh, farm-to-table appearance",
+                        "Bright green color indicates freshness"
+                    ],
+                    "name": "Fresh Broccoli and Kale Mix",
+                    "price": 250,
+                    "slug": "fresh-broccoli-and-kale-mix",
+                    "tags": [
+                        "broccoli",
+                        "kale",
+                        "green vegetables",
+                        "fresh produce",
+                        "healthy food",
+                        "organic veggies",
+                        "nutrient-rich"
+                    ]
+                },
+                {
+                    "brand": "Generic",
+                    "category": "Grocery, Fresh Vegetables",
+                    "currency": "INR",
+                    "description": "A visually stunning bunch of fresh carrots featuring a natural assortment of colors including classic orange, sunny yellow, and deep purple. Each carrot is vibrant and crisp, with its green tops still attached, ensuring peak freshness and an appealing presentation.",
+                    "key_features": [
+                        "Natural variety of colors: orange, yellow, purple",
+                        "Rich in Vitamin A and antioxidants",
+                        "Sweet, earthy flavor with a crunchy texture",
+                        "Retains fresh green leafy tops",
+                        "Ideal for snacking, salads, or gourmet dishes"
+                    ],
+                    "name": "Fresh Rainbow Carrots",
+                    "price": 80,
+                    "slug": "fresh-rainbow-carrots",
+                    "tags": [
+                        "carrots",
+                        "rainbow vegetables",
+                        "root vegetables",
+                        "fresh produce",
+                        "healthy snacks",
+                        "organic veggies",
+                        "colorful food"
+                    ]
+                },
+                {
+                    "brand": "Generic",
+                    "category": "Grocery, Fresh Vegetables, Herbs",
+                    "currency": "INR",
+                    "description": "A delightful punnet of small, glossy cherry tomatoes in bright red and sunny yellow hues, perfectly complemented by a fresh sprig of green basil. These bite-sized tomatoes offer a burst of sweet and tangy flavor, ideal for salads, pasta, or as a healthy snack.",
+                    "key_features": [
+                        "Variety of red and yellow cherry tomatoes",
+                        "Sweet and tangy flavor profile",
+                        "Includes a fresh basil sprig for aroma",
+                        "Small, convenient bite-sized pieces",
+                        "High in antioxidants and Vitamin C"
+                    ],
+                    "name": "Fresh Assorted Cherry Tomatoes with Basil",
+                    "price": 120,
+                    "slug": "fresh-assorted-cherry-tomatoes-with-basil",
+                    "tags": [
+                        "cherry tomatoes",
+                        "tomatoes",
+                        "basil",
+                        "fresh produce",
+                        "red tomatoes",
+                        "yellow tomatoes",
+                        "healthy snack",
+                        "organic veggies",
+                        "herbs"
+                    ]
+                },
+                {
+                    "brand": "Generic",
+                    "category": "Grocery, Fresh Vegetables",
+                    "currency": "INR",
+                    "description": "A vibrant green assortment of garden-fresh vegetables, including a smooth zucchini, a crisp green bell pepper, and tender snap peas. This mix offers a variety of textures and fresh flavors, perfect for healthy cooking.",
+                    "key_features": [
+                        "Includes zucchini, green bell pepper, and snap peas",
+                        "Rich in vitamins and minerals",
+                        "Versatile for stir-fries, steaming, or raw salads",
+                        "Crisp and tender textures",
+                        "Natural vibrant green colors"
+                    ],
+                    "name": "Fresh Zucchini, Green Bell Pepper & Snap Peas Mix",
+                    "price": 180,
+                    "slug": "fresh-zucchini-green-bell-pepper-snap-peas-mix",
+                    "tags": [
+                        "zucchini",
+                        "green bell pepper",
+                        "snap peas",
+                        "green vegetables",
+                        "fresh produce",
+                        "healthy food",
+                        "organic veggies"
+                    ]
+                },
+                {
+                    "brand": "Generic",
+                    "category": "Grocery, Fresh Vegetables",
+                    "currency": "INR",
+                    "description": "A lively combination of plump bell peppers in appealing red, yellow, and orange colors, alongside slender and crisp green beans. This mix provides a spectrum of flavors and textures, making it ideal for adding color and nutrients to any meal.",
+                    "key_features": [
+                        "Includes red, yellow, and orange bell peppers",
+                        "Fresh, tender green beans",
+                        "Bell peppers are high in Vitamin C",
+                        "Crunchy texture and sweet flavor",
+                        "Great for stir-fries, roasts, or fresh salads"
+                    ],
+                    "name": "Fresh Colorful Bell Peppers and Green Beans",
+                    "price": 220,
+                    "slug": "fresh-colorful-bell-peppers-and-green-beans-mix",
+                    "tags": [
+                        "bell peppers",
+                        "green beans",
+                        "colorful vegetables",
+                        "fresh produce",
+                        "healthy cooking",
+                        "organic veggies",
+                        "stir-fry vegetables"
+                    ]
+                }
+            ],
+            "summary": "An overhead shot showcasing five reusable mesh produce bags, each filled with a variety of fresh and colorful organic vegetables and fruits against a clean white background. The bags contain items such as broccoli, kale, rainbow carrots, cherry tomatoes, bell peppers, zucchini, snap peas, and green beans, highlighting their utility for sustainable grocery shopping and storage.",
+            "title": "Fresh Produce in Reusable Mesh Bags"
+        }
+    },
+    {
+        "id": "ebe8a888-3e66-42a8-ad7e-41d09abe5cb8",
+        "filename": "fmcg.jpeg",
+        "image_url": "/uploads/fmcg.jpeg",
+        "file_hash": "ef5c5ac8f4edbc558afd2e0f9488c6cd",
+        "timestamp": "2026-06-23 19:55:26",
+        "data": {
+            "products": [
+                {
+                    "brand": "Nestle",
+                    "category": "Breakfast Cereal",
+                    "currency": "INR",
+                    "description": "A classic oat-based breakfast cereal known for its O-shaped pieces. It comes in a bright yellow and blue box, appealing to families. It is a healthy breakfast option, often enjoyed with milk.",
+                    "key_features": [
+                        "Made with whole grain oats",
+                        "O-shaped cereal",
+                        "Lightly sweetened",
+                        "Good source of fiber",
+                        "Heart-healthy"
+                    ],
+                    "name": "Cheerios Cereal",
+                    "price": 350,
+                    "slug": "nestle-cheerios-cereal",
+                    "tags": [
+                        "cereal",
+                        "breakfast",
+                        "oats",
+                        "nestle",
+                        "whole grain",
+                        "healthy"
+                    ]
+                },
+                {
+                    "brand": "Kellogg's",
+                    "category": "Breakfast Cereal",
+                    "currency": "INR",
+                    "description": "The original and classic corn flakes cereal. This iconic breakfast staple comes in a distinctive red box featuring a green rooster. Made from sun-ripened corn, it offers a simple, crisp, and wholesome start to the day.",
+                    "key_features": [
+                        "Original recipe",
+                        "Made from real corn",
+                        "Crispy texture",
+                        "Versatile (can be eaten with milk, fruit, etc.)",
+                        "Low in fat",
+                        "Source of essential vitamins"
+                    ],
+                    "name": "Corn Flakes",
+                    "price": 280,
+                    "slug": "kelloggs-corn-flakes",
+                    "tags": [
+                        "cereal",
+                        "breakfast",
+                        "corn flakes",
+                        "kellogg's",
+                        "classic",
+                        "crispy",
+                        "vegetarian"
+                    ]
+                },
+                {
+                    "brand": "General Mills",
+                    "category": "Breakfast Cereal",
+                    "currency": "INR",
+                    "description": "A popular breakfast cereal featuring square-shaped pieces, each dusted with real cinnamon and sugar. It comes in a brown and white box, promising a sweet and crunchy experience that makes milk taste like cinnamon.",
+                    "key_features": [
+                        "Real cinnamon and sugar",
+                        "Crunchy squares",
+                        "Tastes great with milk",
+                        "Made with whole grain",
+                        "Sweet and spicy flavor"
+                    ],
+                    "name": "Cinnamon Toast Crunch",
+                    "price": 500,
+                    "slug": "general-mills-cinnamon-toast-crunch",
+                    "tags": [
+                        "cereal",
+                        "breakfast",
+                        "cinnamon",
+                        "sweet",
+                        "general mills",
+                        "whole grain",
+                        "crunchy"
+                    ]
+                },
+                {
+                    "brand": "Coca-Cola",
+                    "category": "Soft Drinks",
+                    "currency": "INR",
+                    "description": "The original taste of Coca-Cola, a classic carbonated soft drink. Available in a convenient red aluminum can, it offers a refreshing and familiar sweet cola flavor.",
+                    "key_features": [
+                        "Original cola flavor",
+                        "Carbonated",
+                        "Refreshing",
+                        "Convenient can packaging",
+                        "Iconic red design"
+                    ],
+                    "name": "Coca-Cola Classic Soft Drink",
+                    "price": 50,
+                    "slug": "coca-cola-classic-soft-drink",
+                    "tags": [
+                        "soft drink",
+                        "soda",
+                        "cola",
+                        "coca-cola",
+                        "beverage",
+                        "carbonated",
+                        "classic"
+                    ]
+                },
+                {
+                    "brand": "Pepsi",
+                    "category": "Soft Drinks",
+                    "currency": "INR",
+                    "description": "A popular carbonated cola soft drink, known for its crisp and refreshing taste. It comes in a distinctive blue aluminum can, offering a vibrant and sweet flavor.",
+                    "key_features": [
+                        "Crisp cola flavor",
+                        "Carbonated",
+                        "Refreshing",
+                        "Iconic blue design",
+                        "Convenient can packaging"
+                    ],
+                    "name": "Pepsi Soft Drink",
+                    "price": 50,
+                    "slug": "pepsi-soft-drink",
+                    "tags": [
+                        "soft drink",
+                        "soda",
+                        "cola",
+                        "pepsi",
+                        "beverage",
+                        "carbonated",
+                        "refreshing"
+                    ]
+                },
+                {
+                    "brand": "Sprite",
+                    "category": "Soft Drinks",
+                    "currency": "INR",
+                    "description": "A clear, caffeine-free, lemon-lime flavored carbonated soft drink. It comes in a bright green aluminum can, known for its crisp, clean, and refreshing taste.",
+                    "key_features": [
+                        "Lemon-lime flavor",
+                        "Caffeine-free",
+                        "Clear carbonated drink",
+                        "Refreshing",
+                        "Crisp taste"
+                    ],
+                    "name": "Sprite Lemon-Lime Soft Drink",
+                    "price": 50,
+                    "slug": "sprite-lemon-lime-soft-drink",
+                    "tags": [
+                        "soft drink",
+                        "soda",
+                        "lemon-lime",
+                        "sprite",
+                        "beverage",
+                        "carbonated",
+                        "refreshing",
+                        "caffeine-free"
+                    ]
+                },
+                {
+                    "brand": "Lay's",
+                    "category": "Snacks",
+                    "currency": "INR",
+                    "description": "Thinly sliced, perfectly salted potato chips, offering a classic crunchy snack. They come in a bright yellow bag with a prominent Lay's logo, known for their simple yet satisfying flavor.",
+                    "key_features": [
+                        "Classic salted flavor",
+                        "Crispy texture",
+                        "Made from real potatoes",
+                        "Iconic yellow packaging",
+                        "Great for snacking"
+                    ],
+                    "name": "Lay's Classic Salted Potato Chips",
+                    "price": 50,
+                    "slug": "lays-classic-salted-potato-chips",
+                    "tags": [
+                        "chips",
+                        "potato chips",
+                        "snacks",
+                        "lay's",
+                        "salted",
+                        "classic",
+                        "crispy",
+                        "vegetarian"
+                    ]
+                },
+                {
+                    "brand": "Doritos",
+                    "category": "Snacks",
+                    "currency": "INR",
+                    "description": "Boldly flavored triangular tortilla chips with an intense nacho cheese taste. They come in a vibrant red bag, offering a satisfying crunch and a burst of cheesy flavor with every bite.",
+                    "key_features": [
+                        "Bold nacho cheese flavor",
+                        "Triangular shape",
+                        "Crunchy texture",
+                        "Made from corn",
+                        "Great for dipping or eating plain"
+                    ],
+                    "name": "Doritos Nacho Cheese Flavored Tortilla Chips",
+                    "price": 70,
+                    "slug": "doritos-nacho-cheese-tortilla-chips",
+                    "tags": [
+                        "chips",
+                        "tortilla chips",
+                        "snacks",
+                        "doritos",
+                        "nacho cheese",
+                        "cheesy",
+                        "crunchy",
+                        "vegetarian"
+                    ]
+                },
+                {
+                    "brand": "Pringles",
+                    "category": "Snacks",
+                    "currency": "INR",
+                    "description": "Stackable potato crisps with a classic, lightly salted flavor. They come in a distinctive green cylindrical can, designed to keep the crisps fresh and unbroken. Known for their unique saddle shape.",
+                    "key_features": [
+                        "Original salted flavor",
+                        "Unique saddle shape",
+                        "Stackable crisps",
+                        "Iconic cylindrical can",
+                        "Fresh and crispy"
+                    ],
+                    "name": "Pringles Original Potato Crisps",
+                    "price": 150,
+                    "slug": "pringles-original-potato-crisps",
+                    "tags": [
+                        "crisps",
+                        "potato crisps",
+                        "snacks",
+                        "pringles",
+                        "original",
+                        "salted",
+                        "stackable",
+                        "vegetarian"
+                    ]
+                },
+                {
+                    "brand": "Pringles",
+                    "category": "Snacks",
+                    "currency": "INR",
+                    "description": "Stackable potato crisps with a tangy and savory sour cream and onion flavor. They come in an orange cylindrical can, offering a distinct and popular taste in their unique saddle shape.",
+                    "key_features": [
+                        "Sour cream & onion flavor",
+                        "Unique saddle shape",
+                        "Stackable crisps",
+                        "Iconic cylindrical can",
+                        "Tangy and savory taste"
+                    ],
+                    "name": "Pringles Sour Cream & Onion Potato Crisps",
+                    "price": 150,
+                    "slug": "pringles-sour-cream-onion-potato-crisps",
+                    "tags": [
+                        "crisps",
+                        "potato crisps",
+                        "snacks",
+                        "pringles",
+                        "sour cream and onion",
+                        "stackable",
+                        "flavored",
+                        "vegetarian"
+                    ]
+                },
+                {
+                    "brand": "Kellogg's",
+                    "category": "Breakfast Cereal",
+                    "currency": "INR",
+                    "description": "Crunchy frosted flakes of corn cereal, known for their sweet taste and appealing to children. The product comes in a bright blue box featuring Tony the Tiger, promising a \"Gr-r-reat!\" start to the day.",
+                    "key_features": [
+                        "Frosted corn flakes",
+                        "Sweet taste",
+                        "Crunchy texture",
+                        "Source of vitamins",
+                        "Iconic Tony the Tiger mascot"
+                    ],
+                    "name": "Frosties Cereal",
+                    "price": 300,
+                    "slug": "kelloggs-frosties-cereal",
+                    "tags": [
+                        "cereal",
+                        "breakfast",
+                        "frosted flakes",
+                        "kellogg's",
+                        "sweet",
+                        "kids cereal",
+                        "crunchy"
+                    ]
+                },
+                {
+                    "brand": "Kellogg's",
+                    "category": "Breakfast Cereal",
+                    "currency": "INR",
+                    "description": "Sweetened O-shaped oat cereal with a touch of real honey and natural almond flavor. This variant comes in a green box with yellow branding, offering a delicious and wholesome breakfast option.",
+                    "key_features": [
+                        "O-shaped oat cereal",
+                        "Sweetened with real honey",
+                        "Natural almond flavor",
+                        "Whole grain oats",
+                        "Source of fiber"
+                    ],
+                    "name": "Honey Nut Cheerios",
+                    "price": 430,
+                    "slug": "kelloggs-honey-nut-cheerios",
+                    "tags": [
+                        "cereal",
+                        "breakfast",
+                        "oats",
+                        "kellogg's",
+                        "honey nut",
+                        "whole grain",
+                        "sweet",
+                        "healthy"
+                    ]
+                },
+                {
+                    "brand": "Coca-Cola",
+                    "category": "Soft Drinks",
+                    "currency": "INR",
+                    "description": "A sugar-free carbonated soft drink that delivers the great taste of Coca-Cola with zero sugar. It comes in a sleek silver and black aluminum can, offering a guilt-free refreshing experience.",
+                    "key_features": [
+                        "Zero sugar",
+                        "Classic Coca-Cola taste",
+                        "Carbonated",
+                        "Refreshing",
+                        "Convenient can packaging"
+                    ],
+                    "name": "Coca-Cola Zero Sugar Soft Drink",
+                    "price": 50,
+                    "slug": "coca-cola-zero-sugar-soft-drink",
+                    "tags": [
+                        "soft drink",
+                        "soda",
+                        "cola",
+                        "coca-cola",
+                        "zero sugar",
+                        "diet",
+                        "beverage",
+                        "carbonated"
+                    ]
+                },
+                {
+                    "brand": "Fanta",
+                    "category": "Soft Drinks",
+                    "currency": "INR",
+                    "description": "A vibrant, fruit-flavored carbonated soft drink with a zesty orange taste. It comes in a bright orange aluminum can, offering a refreshing and bubbly experience.",
+                    "key_features": [
+                        "Zesty orange flavor",
+                        "Carbonated",
+                        "Refreshing",
+                        "Bright orange packaging",
+                        "Great for a fruity treat"
+                    ],
+                    "name": "Fanta Orange Soft Drink",
+                    "price": 50,
+                    "slug": "fanta-orange-soft-drink",
+                    "tags": [
+                        "soft drink",
+                        "soda",
+                        "orange",
+                        "fanta",
+                        "beverage",
+                        "carbonated",
+                        "fruity",
+                        "refreshing"
+                    ]
+                },
+                {
+                    "brand": "Red Bull",
+                    "category": "Energy Drinks",
+                    "currency": "INR",
+                    "description": "A popular carbonated energy drink designed to vitalize body and mind. It comes in a distinctive blue and silver aluminum can, formulated with caffeine, taurine, B-vitamins, and sugars.",
+                    "key_features": [
+                        "Boosts energy",
+                        "Improves focus",
+                        "Contains caffeine and taurine",
+                        "Iconic blue and silver can",
+                        "Carbonated"
+                    ],
+                    "name": "Red Bull Energy Drink",
+                    "price": 130,
+                    "slug": "red-bull-energy-drink",
+                    "tags": [
+                        "energy drink",
+                        "red bull",
+                        "beverage",
+                        "caffeine",
+                        "taurine",
+                        "performance",
+                        "vitality"
+                    ]
+                },
+                {
+                    "brand": "Cheetos",
+                    "category": "Snacks",
+                    "currency": "INR",
+                    "description": "Crunchy, puffy corn snacks with an irresistible, intense cheese flavor. They come in a bright orange bag, leaving a signature \"cheetle\" (cheese dust) on your fingers.",
+                    "key_features": [
+                        "Crunchy texture",
+                        "Intense cheese flavor",
+                        "Made from corn",
+                        "Iconic orange packaging",
+                        "Fun to eat"
+                    ],
+                    "name": "Cheetos Crunchy Cheese Flavored Snacks",
+                    "price": 50,
+                    "slug": "cheetos-crunchy-cheese-snacks",
+                    "tags": [
+                        "snacks",
+                        "cheese snacks",
+                        "cheetos",
+                        "crunchy",
+                        "cheesy",
+                        "corn snacks",
+                        "vegetarian"
+                    ]
+                },
+                {
+                    "brand": "Tostitos",
+                    "category": "Snacks",
+                    "currency": "INR",
+                    "description": "Uniquely shaped, scoopable tortilla chips designed for maximum dip-holding. They come in a purple bag and are made from white corn, offering a sturdy and satisfying crunch perfect for salsas and dips.",
+                    "key_features": [
+                        "Scoopable shape",
+                        "Sturdy for dipping",
+                        "Made from white corn",
+                        "Crispy texture",
+                        "Versatile for various dips"
+                    ],
+                    "name": "Tostitos Scoops! Tortilla Chips",
+                    "price": 200,
+                    "slug": "tostitos-scoops-tortilla-chips",
+                    "tags": [
+                        "chips",
+                        "tortilla chips",
+                        "snacks",
+                        "tostitos",
+                        "scoops",
+                        "dipping",
+                        "corn chips",
+                        "vegetarian"
+                    ]
+                },
+                {
+                    "brand": "Tostitos",
+                    "category": "Snacks",
+                    "currency": "INR",
+                    "description": "Classic restaurant-style tortilla chips, offering a light, crispy texture and a mild corn flavor. They come in a blue bag, perfect for pairing with salsa or making nachos.",
+                    "key_features": [
+                        "Restaurant-style",
+                        "Light and crispy",
+                        "Made from white corn",
+                        "Mild corn flavor",
+                        "Great for salsa and nachos"
+                    ],
+                    "name": "Tostitos Restaurant Style Tortilla Chips",
+                    "price": 200,
+                    "slug": "tostitos-restaurant-style-tortilla-chips",
+                    "tags": [
+                        "chips",
+                        "tortilla chips",
+                        "snacks",
+                        "tostitos",
+                        "restaurant style",
+                        "crispy",
+                        "corn chips",
+                        "vegetarian"
+                    ]
+                },
+                {
+                    "brand": "Walkers",
+                    "category": "Snacks",
+                    "currency": "INR",
+                    "description": "A popular British potato crisp flavor, combining the savory taste of cheese with the sharp tang of onion. They come in a distinctive blue bag, known for their strong flavor profile and crispy texture.",
+                    "key_features": [
+                        "Cheese & onion flavor",
+                        "Crispy potato crisps",
+                        "Savory and tangy taste",
+                        "Popular UK brand",
+                        "Great for snacking"
+                    ],
+                    "name": "Walkers Cheese & Onion Crisps",
+                    "price": 70,
+                    "slug": "walkers-cheese-onion-crisps",
+                    "tags": [
+                        "crisps",
+                        "potato chips",
+                        "snacks",
+                        "walkers",
+                        "cheese and onion",
+                        "savory",
+                        "british snacks",
+                        "vegetarian"
+                    ]
+                },
+                {
+                    "brand": "Monster Energy",
+                    "category": "Energy Drinks",
+                    "currency": "INR",
+                    "description": "The original Monster Energy drink, providing a powerful punch with a smooth, refreshing flavor. It comes in an iconic black can with a green \"M\" claw logo, formulated to deliver a boost of energy.",
+                    "key_features": [
+                        "Original Monster flavor",
+                        "High caffeine content",
+                        "Smooth taste",
+                        "Iconic black and green can",
+                        "Boosts energy and focus"
+                    ],
+                    "name": "Monster Energy Green Energy Drink",
+                    "price": 150,
+                    "slug": "monster-energy-green-energy-drink",
+                    "tags": [
+                        "energy drink",
+                        "monster energy",
+                        "beverage",
+                        "caffeine",
+                        "performance",
+                        "vitality",
+                        "original flavor"
+                    ]
+                },
+                {
+                    "brand": "Nature Valley",
+                    "category": "Granola Bars",
+                    "currency": "INR",
+                    "description": "Wholesome and crunchy granola bars made with whole grain oats and a touch of honey. They come in a green box, providing a convenient and nutritious snack or breakfast option.",
+                    "key_features": [
+                        "Made with whole grain oats",
+                        "Sweetened with honey",
+                        "Crunchy texture",
+                        "Two bars per pouch",
+                        "Convenient snack"
+                    ],
+                    "name": "Nature Valley Crunchy Granola Bars (Oats 'n Honey)",
+                    "price": 280,
+                    "slug": "nature-valley-crunchy-granola-bars-oats-n-honey",
+                    "tags": [
+                        "granola bar",
+                        "snack",
+                        "healthy snack",
+                        "nature valley",
+                        "oats",
+                        "honey",
+                        "whole grain",
+                        "breakfast"
+                    ]
+                },
+                {
+                    "brand": "Nature Valley",
+                    "category": "Granola Bars",
+                    "currency": "INR",
+                    "description": "Crunchy granola bars made with whole grain oats and real peanut butter, offering a satisfying and protein-rich snack. They come in a green box, perfect for on-the-go energy.",
+                    "key_features": [
+                        "Made with whole grain oats",
+                        "Real peanut butter",
+                        "Crunchy texture",
+                        "Source of protein",
+                        "Convenient snack"
+                    ],
+                    "name": "Nature Valley Crunchy Granola Bars (Peanut Butter)",
+                    "price": 280,
+                    "slug": "nature-valley-crunchy-granola-bars-peanut-butter",
+                    "tags": [
+                        "granola bar",
+                        "snack",
+                        "healthy snack",
+                        "nature valley",
+                        "oats",
+                        "peanut butter",
+                        "whole grain",
+                        "protein"
+                    ]
+                },
+                {
+                    "brand": "Oreo",
+                    "category": "Cookies",
+                    "currency": "INR",
+                    "description": "The classic sandwich cookie featuring two chocolate wafers with a sweet creme filling. They come in distinctive blue packaging, known for their \"twist, lick, dunk\" ritual and rich chocolatey flavor.",
+                    "key_features": [
+                        "Classic chocolate sandwich cookie",
+                        "Sweet creme filling",
+                        "Iconic design",
+                        "Great for dunking in milk",
+                        "Globally popular"
+                    ],
+                    "name": "Oreo Original Cookies",
+                    "price": 60,
+                    "slug": "oreo-original-cookies",
+                    "tags": [
+                        "cookies",
+                        "biscuits",
+                        "oreo",
+                        "chocolate",
+                        "creme",
+                        "snack",
+                        "dessert",
+                        "popular"
+                    ]
+                },
+                {
+                    "brand": "Kellogg's",
+                    "category": "Breakfast Cereal",
+                    "currency": "INR",
+                    "description": "Crunchy, shell-shaped chocolate flavored cereal that turns milk chocolatey. It comes in a brown box, popular among children for its fun shape and rich chocolate taste.",
+                    "key_features": [
+                        "Chocolate flavored cereal",
+                        "Shell-shaped",
+                        "Turns milk chocolatey",
+                        "Source of essential nutrients",
+                        "Popular with kids"
+                    ],
+                    "name": "Chocos",
+                    "price": 250,
+                    "slug": "kelloggs-chocos-cereal",
+                    "tags": [
+                        "cereal",
+                        "breakfast",
+                        "chocolate",
+                        "kellogg's",
+                        "kids cereal",
+                        "crunchy",
+                        "milk"
+                    ]
+                },
+                {
+                    "brand": "Kellogg's",
+                    "category": "Breakfast Cereal",
+                    "currency": "INR",
+                    "description": "Colorful, fruit-flavored sweetened cereal rings. It comes in a vibrant, multi-colored box featuring Toucan Sam, known for its fun shapes and fruity aroma that makes milk taste delicious.",
+                    "key_features": [
+                        "Fruit-flavored rings",
+                        "Multi-colored",
+                        "Sweetened",
+                        "Source of vitamins",
+                        "Iconic Toucan Sam mascot"
+                    ],
+                    "name": "Froot Loops",
+                    "price": 350,
+                    "slug": "kelloggs-froot-loops-cereal",
+                    "tags": [
+                        "cereal",
+                        "breakfast",
+                        "fruity",
+                        "kellogg's",
+                        "kids cereal",
+                        "colorful",
+                        "sweet"
+                    ]
+                }
+            ],
+            "summary": "The image captures a brightly lit aisle in a grocery store, showcasing shelves stacked with a wide variety of popular food and beverage products. The shelves are neatly organized, featuring prominent brands like Kellogg's, Nestle, Coca-Cola, Pepsi, Lay's, Doritos, Pringles, Cheetos, Tostitos, Walkers, Red Bull, Monster Energy, Nature Valley, and Oreo. The product categories include breakfast cereals, soft drinks, energy drinks, potato chips, tortilla chips, and granola bars, catering to diverse consumer preferences for quick meals, refreshments, and snacks. Several shoppers can be seen in the background, indicating a busy retail environment.",
+            "title": "Grocery Store Aisle Essentials: Cereals, Snacks & Beverages"
+        }
+    },
+    {
+        "id": "b51d16da-7f8d-4a5d-a1e5-5124be35d1c6",
+        "filename": "tech.jpg",
+        "image_url": "/uploads/tech.jpg",
+        "file_hash": "bfa61ff67db7cbb8b03ea59adcaeb276",
+        "timestamp": "2026-06-23 19:13:36",
+        "data": {
+            "products": [
+                {
+                    "brand": "Apple",
+                    "category": "Electronics",
+                    "currency": null,
+                    "description": "A modern Apple iPad displaying the iPadOS interface with widgets and app icons, suggesting a focus on productivity and digital content consumption.",
+                    "key_features": [
+                        "Large Liquid Retina display",
+                        "Running iPadOS (appears to be 15 or 16)",
+                        "Thin bezel design",
+                        "Integrated with Magic Keyboard"
+                    ],
+                    "name": "iPad Pro",
+                    "price": null,
+                    "tags": [
+                        "Apple",
+                        "iPad",
+                        "tablet",
+                        "electronics",
+                        "productivity",
+                        "portable",
+                        "device",
+                        "iOS",
+                        "iPadOS"
+                    ]
+                },
+                {
+                    "brand": "Apple",
+                    "category": "Electronics Accessories",
+                    "currency": null,
+                    "description": "A white full-size keyboard with an integrated trackpad, designed to seamlessly attach to and enhance the functionality of the Apple iPad, providing a laptop-like experience.",
+                    "key_features": [
+                        "Full-size backlit keys",
+                        "Integrated trackpad",
+                        "Magnetic attachment",
+                        "USB-C passthrough charging",
+                        "White finish"
+                    ],
+                    "name": "Magic Keyboard for iPad",
+                    "price": null,
+                    "tags": [
+                        "Apple",
+                        "Magic Keyboard",
+                        "iPad accessory",
+                        "keyboard",
+                        "trackpad",
+                        "productivity",
+                        "white",
+                        "case"
+                    ]
+                },
+                {
+                    "brand": "Apple",
+                    "category": "Electronics Accessories",
+                    "currency": null,
+                    "description": "A sleek white digital stylus designed for precise input, drawing, and note-taking on compatible Apple iPads.",
+                    "key_features": [
+                        "Precise input and low latency",
+                        "Pressure and tilt sensitivity",
+                        "Magnetic attachment and wireless charging (for compatible iPads)",
+                        "White finish"
+                    ],
+                    "name": "Apple Pencil (2nd Generation)",
+                    "price": null,
+                    "tags": [
+                        "Apple",
+                        "Apple Pencil",
+                        "stylus",
+                        "digital pen",
+                        "drawing",
+                        "iPad accessory",
+                        "white"
+                    ]
+                },
+                {
+                    "brand": "Apple",
+                    "category": "Electronics",
+                    "currency": null,
+                    "description": "A dark-colored Apple iPhone lying face up on the desk, displaying the lock screen with the time and notifications, indicative of a modern smartphone.",
+                    "key_features": [
+                        "Large Super Retina XDR display",
+                        "Running iOS",
+                        "High-end camera system (implied by Pro model appearance)",
+                        "Dark finish"
+                    ],
+                    "name": "iPhone (likely Pro model)",
+                    "price": null,
+                    "tags": [
+                        "Apple",
+                        "iPhone",
+                        "smartphone",
+                        "mobile",
+                        "electronics",
+                        "iOS",
+                        "device"
+                    ]
+                },
+                {
+                    "brand": "Apple",
+                    "category": "Home Goods",
+                    "currency": null,
+                    "description": "A classic black ceramic coffee mug featuring a subtle Apple logo, ideal for beverages.",
+                    "key_features": [
+                        "Ceramic material",
+                        "Black color",
+                        "Apple logo branding"
+                    ],
+                    "name": "Apple Logo Coffee Mug",
+                    "price": null,
+                    "tags": [
+                        "Apple",
+                        "mug",
+                        "coffee mug",
+                        "drinkware",
+                        "kitchenware",
+                        "home decor",
+                        "black"
+                    ]
+                },
+                {
+                    "brand": null,
+                    "category": "Home Decor",
+                    "currency": null,
+                    "description": "A small, vibrant green succulent plant housed in a simple, light-colored ceramic pot, adding a natural element to the workspace.",
+                    "key_features": [
+                        "Green foliage",
+                        "Small, decorative ceramic pot",
+                        "Low maintenance plant"
+                    ],
+                    "name": "Potted Succulent Plant",
+                    "price": null,
+                    "tags": [
+                        "succulent",
+                        "plant",
+                        "home decor",
+                        "office decor",
+                        "greenery",
+                        "potted plant",
+                        "houseplant"
+                    ]
+                },
+                {
+                    "brand": null,
+                    "category": "Office Supplies",
+                    "currency": null,
+                    "description": "A stack of dark-colored notebooks or journals, suitable for traditional note-taking, sketching, or planning.",
+                    "key_features": [
+                        "Dark covers",
+                        "Stacked neatly",
+                        "Bound pages"
+                    ],
+                    "name": "Stack of Notebooks",
+                    "price": null,
+                    "tags": [
+                        "notebook",
+                        "journal",
+                        "stationery",
+                        "office supplies",
+                        "writing",
+                        "paper"
+                    ]
+                },
+                {
+                    "brand": null,
+                    "category": "Office Accessories",
+                    "currency": null,
+                    "description": "A compact brown leather or faux leather strap used for organizing and securing cables, keeping a tidy workspace.",
+                    "key_features": [
+                        "Brown leather/faux leather material",
+                        "Compact design",
+                        "Cable management functionality"
+                    ],
+                    "name": "Leather Cable Organizer",
+                    "price": null,
+                    "tags": [
+                        "cable management",
+                        "organizer",
+                        "tech accessory",
+                        "leather",
+                        "brown",
+                        "desk accessory"
+                    ]
+                }
+            ],
+            "summary": "The image displays a modern and organized desk setup featuring an array of Apple products and office essentials. Central to the scene is an iPad Pro attached to a Magic Keyboard, with an Apple Pencil resting nearby. An iPhone lies to the right, showing its lock screen. Completing the setup are a black Apple logo mug, a potted succulent plant, and a stack of notebooks with a cable organizer, all arranged on a light wooden desk bathed in natural light from a window. The scene emphasizes productivity, connectivity, and a minimalist aesthetic.",
+            "title": "Apple Ecosystem Desk Setup"
+        }
+    }
+]
